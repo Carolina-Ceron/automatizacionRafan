@@ -1,0 +1,27 @@
+{
+    "CU-Login": {
+        "HU-Ingresar": {
+            "Prueba 1": {
+                "desc": "bla bla⟦IMG-evidencia_20260413_122012_206616.png⟧",
+                "estado": "NO CUMPLE",
+                "datos": "username\npass",
+                "res_esp": "ingrese",
+                "res_obt": "no ingreso"
+            },
+            "Prueba 2": {
+                "desc": "qsdqdd",
+                "estado": "CUMPLE",
+                "datos": "dqssdqd",
+                "res_esp": "qsdd",
+                "res_obt": "wsdgd"
+            },
+            "Prueba 3": {
+                "desc": "",
+                "datos": "",
+                "res_esp": "",
+                "res_obt": "",
+                "estado": ""
+            }
+        }
+    }
+}

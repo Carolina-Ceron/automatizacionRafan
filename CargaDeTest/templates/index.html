@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>QA Manager - Guillermo Köster</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <h2>Estructura QA</h2>
+            <div class="input-group">
+                <label>Caso de Uso (CU):</label>
+                <input type="text" id="cuSearch" list="cuOptions" placeholder="Nombre + Enter">
+                <datalist id="cuOptions"></datalist>
+            </div>
+
+            <div id="hu-input-container" class="input-group hidden">
+                <label>Historia de Usuario (HU):</label>
+                <input type="text" id="huSearch" list="huOptions" placeholder="Nombre + Enter">
+                <datalist id="huOptions"></datalist>
+            </div>
+
+            <div id="tree-container" class="tree-view"></div>
+            
+            <div class="sidebar-footer">
+                <button onclick="generarWord()" class="btn-word">🚀 Generar Reporte</button>
+            </div>
+        </aside>
+
+        <main class="editor-area">
+            <header class="editor-header">
+                <h3 id="current-path">Seleccione un CU o HU en el árbol</h3>
+            </header>
+
+            <form id="prueba-form" class="hidden">
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea id="desc" class="qa-input"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Estado</label>
+                    <select id="estado" class="qa-select">
+                        <option value="" disabled selected>-- Seleccione Estado --</option>
+                        <option value="CUMPLE">CUMPLE</option>
+                        <option value="NO CUMPLE">NO CUMPLE</option>
+                        <option value="NO SE PUEDE PROBAR">NO SE PUEDE PROBAR</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Datos</label><textarea id="datos" class="qa-input"></textarea></div>
+                <div class="form-group"><label>Esperado</label><textarea id="res_esp" class="qa-input"></textarea></div>
+                <div class="form-group"><label>Obtenido</label><textarea id="res_obt" class="qa-input"></textarea></div>
+                
+                <div class="form-actions">
+                    <span class="info">Se creará la siguiente prueba automáticamente al guardar.</span>
+                    <button type="button" onclick="guardarPrueba()" class="btn-save">💾 Guardar Cambios</button>
+                </div>
+            </form>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+</body>
+</html>

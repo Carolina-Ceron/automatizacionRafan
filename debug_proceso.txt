@@ -1,0 +1,66 @@
+Iniciando extracción con deduplicación
+BUSCANDO: HU Agregar | PRUEBA 1
+   [OK] Imagen nueva guardada (ID: rId11)
+   [SKIP] Imagen duplicada ignorada (ID: rId11)
+   [OK] Imagen nueva guardada (ID: rId12)
+   [SKIP] Imagen duplicada ignorada (ID: rId12)
+   [FIN] Total imágenes reales: 2
+------------------------------
+BUSCANDO: HU Agregar | PRUEBA 2
+   [OK] Imagen nueva guardada (ID: rId13)
+   [SKIP] Imagen duplicada ignorada (ID: rId13)
+   [OK] Imagen nueva guardada (ID: rId14)
+   [SKIP] Imagen duplicada ignorada (ID: rId14)
+   [FIN] Total imágenes reales: 2
+------------------------------
+BUSCANDO: HU Agregar | PRUEBA 3
+   [OK] Imagen nueva guardada (ID: rId15)
+   [SKIP] Imagen duplicada ignorada (ID: rId15)
+   [OK] Imagen nueva guardada (ID: rId16)
+   [SKIP] Imagen duplicada ignorada (ID: rId16)
+   [FIN] Total imágenes reales: 2
+------------------------------
+BUSCANDO: HU Seleccionar DIR | PRUEBA 1
+   [OK] Imagen nueva guardada (ID: rId18)
+   [SKIP] Imagen duplicada ignorada (ID: rId18)
+   [FIN] Total imágenes reales: 1
+------------------------------
+BUSCANDO: HU Modificar Recurso | PRUEBA 1
+   [OK] Imagen nueva guardada (ID: rId19)
+   [SKIP] Imagen duplicada ignorada (ID: rId19)
+   [FIN] Total imágenes reales: 1
+------------------------------
+BUSCANDO: HU Modificar Recurso | PRUEBA 2
+   [OK] Imagen nueva guardada (ID: rId20)
+   [SKIP] Imagen duplicada ignorada (ID: rId20)
+   [FIN] Total imágenes reales: 1
+------------------------------
+BUSCANDO: HU Modificar Regularización | PRUEBA 1
+   [OK] Imagen nueva guardada (ID: rId21)
+   [SKIP] Imagen duplicada ignorada (ID: rId21)
+   [FIN] Total imágenes reales: 1
+------------------------------
+BUSCANDO: HU Modificar Regularización | PRUEBA 2
+   [OK] Imagen nueva guardada (ID: rId22)
+   [SKIP] Imagen duplicada ignorada (ID: rId22)
+   [OK] Imagen nueva guardada (ID: rId23)
+   [SKIP] Imagen duplicada ignorada (ID: rId23)
+   [FIN] Total imágenes reales: 2
+------------------------------
+BUSCANDO: HU Modificar Regularización | PRUEBA 3
+   [OK] Imagen nueva guardada (ID: rId24)
+   [SKIP] Imagen duplicada ignorada (ID: rId24)
+   [OK] Imagen nueva guardada (ID: rId25)
+   [SKIP] Imagen duplicada ignorada (ID: rId25)
+   [FIN] Total imágenes reales: 2
+------------------------------
+BUSCANDO: HU Regularizar Regularización | PRUEBA 1
+   [OK] Imagen nueva guardada (ID: rId26)
+   [SKIP] Imagen duplicada ignorada (ID: rId26)
+   [FIN] Total imágenes reales: 1
+------------------------------
+BUSCANDO: HU Imprimir | PRUEBA 2
+   [OK] Imagen nueva guardada (ID: rId29)
+   [SKIP] Imagen duplicada ignorada (ID: rId29)
+   [FIN] Total imágenes reales: 1
+------------------------------
