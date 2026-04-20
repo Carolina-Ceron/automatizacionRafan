@@ -30,27 +30,36 @@
 
         <main class="editor-area">
             <header class="editor-header">
-                <h3 id="current-path">Seleccione un CU o HU en el árbol</h3>
+                    <h3 id="current-path">Seleccione un CU o HU en el árbol</h3>
             </header>
 
             <form id="prueba-form" class="hidden">
                 <div class="form-group">
+                    <label for="url">URL</label>
+                    <input id="url" class="form-control" type="text">
+                </div>
+                <div class="form-group">
                     <label>Descripción</label>
-                    <textarea id="desc" class="qa-input"></textarea>
+                    <textarea id="desc" class="qa-input" required></textarea>
                 </div>
                 <div class="form-group">
                     <label>Estado</label>
                     <select id="estado" class="qa-select">
                         <option value="" disabled selected>-- Seleccione Estado --</option>
                         <option value="CUMPLE">CUMPLE</option>
-                        <option value="NO CUMPLE">NO CUMPLE</option>
+                        <option value="NO CUMPLE"">NO CUMPLE</option>
                         <option value="NO SE PUEDE PROBAR">NO SE PUEDE PROBAR</option>
                     </select>
                 </div>
                 <div class="form-group"><label>Datos</label><textarea id="datos" class="qa-input"></textarea></div>
                 <div class="form-group"><label>Esperado</label><textarea id="res_esp" class="qa-input"></textarea></div>
                 <div class="form-group"><label>Obtenido</label><textarea id="res_obt" class="qa-input"></textarea></div>
-                
+                <div class="form_group"><label>Criticidad</label><select id="criticidad" class="qa-select">
+                    <option value="" disabled selected>-- Seleccione Criticidad --</option>
+                    <option value="ALTA">ALTA</option>
+                    <option value="MEDIA">MEDIA</option>
+                    <option value="BAJA">BAJA</option>
+                </select></div>
                 <div class="form-actions">
                     <span class="info">Se creará la siguiente prueba automáticamente al guardar.</span>
                     <button type="button" onclick="guardarPrueba()" class="btn-save">💾 Guardar Cambios</button>

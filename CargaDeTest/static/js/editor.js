@@ -14,6 +14,13 @@ function normalizeHU(input) {
     return "HU-" + clean.charAt(0).toUpperCase() + clean.slice(1).toLowerCase();
 }
 
+async function deleteHU(cu, hu) {
+    await fetch('/deleteHU', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ "cu":cu, "hu": hu})
+},)}
+
 async function refreshData() {
     const res = await fetch('/get_db');
     db = await res.json();
@@ -42,11 +49,18 @@ function renderTree() {
 
         if (currentCU === cu) {
             for (const hu in db[cu]) {
+                const divHU = document.createElement('div');
                 const huDiv = document.createElement('div');
+                const deleteButton = document.createElement('button');
                 huDiv.className = `tree-node hu-node ${currentHU === hu ? 'active' : ''}`;
                 huDiv.innerText = `📘 ${hu}`;
+                deleteButton.innerText = '🗑️';
+                deleteButton.className = 'delete-btn';
+                deleteButton.onclick = deleteHU(cu, hu);
                 huDiv.onclick = (e) => { e.stopPropagation(); selectHU(hu); };
-                container.appendChild(huDiv);
+                divHU.appendChild(huDiv);
+                divHU.appendChild(deleteButton);
+                container.appendChild(divHU);
 
                 if (currentHU === hu) {
                     for (const p in db[cu][hu]) {
@@ -125,6 +139,8 @@ function selectPrueba(p) {
     document.getElementById('datos').value = data.datos || "";
     document.getElementById('res_esp').value = data.res_esp || "";
     document.getElementById('res_obt').value = data.res_obt || "";
+    document.getElementById('url').value = data.url || "";
+    document.getElementById('criticidad').value = data.criticidad || "";
     renderTree();
 }
 
@@ -132,16 +148,19 @@ async function guardarPrueba() {
     const estadoVal = document.getElementById('estado').value;
     
     if (estadoVal === "") {
-        const confirmacion = confirm("No has seleccionado un estado. ¿Deseas guardarla como pendiente?\n(Recuerda que deberás completarlo antes de generar el Word)");
+        const confirmacion = confirm("No has seleccionado un estado. ¿Deseas guardarla como pendiente?\n(Recuerda que deberás completarlo antes de generar el documento)");
         if (!confirmacion) return;
     }
 
     const contenido = {
         desc: document.getElementById('desc').value,
+        url: document.getElementById('url').value,
         estado: estadoVal,
         datos: document.getElementById('datos').value,
         res_esp: document.getElementById('res_esp').value,
-        res_obt: document.getElementById('res_obt').value
+        res_obt: document.getElementById('res_obt').value,
+        criticidad: document.getElementById('criticidad').value
+
     };
 
     // 1. Guardamos la prueba actual
@@ -190,7 +209,7 @@ async function generarWord() {
     if (errores.length > 0) {
         alert("Faltan estados en pruebas que tienen contenido:\n\n" + errores.join("\n") + "\n\nPor favor, complétalos antes de exportar.");
     } else {
-        window.location.href = '/generate_word';
+        window.location.href = '/generate_word/' + currentCU;//´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´
     }
 }
 
@@ -203,7 +222,7 @@ async function remoteSave(cu, hu, p_id, contenido) {
 }
 
 function emptyData() { 
-    return { desc: "", datos: "", res_esp: "", res_obt: "", estado: "" }; 
+    return { desc: "", datos: "", res_esp: "", res_obt: "", estado: "" ,criticidad: "", url: ""}; 
 }
 document.addEventListener('paste', async (e) => {
     if (e.target.tagName === 'TEXTAREA') {
