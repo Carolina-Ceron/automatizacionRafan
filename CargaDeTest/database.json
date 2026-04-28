@@ -1,0 +1,88 @@
+{
+    "CU-Login": {},
+    "CU-Catalogo Cuentas Contables": {},
+    "CU-A": {
+        "HU-D": {
+            "Prueba 1": {
+                "desc": "",
+                "datos": "",
+                "res_esp": "",
+                "res_obt": "",
+                "estado": "",
+                "criticidad": "",
+                "url": ""
+            },
+            "null": {
+                "desc": "",
+                "url": "",
+                "estado": "NO CUMPLE",
+                "datos": "",
+                "res_esp": "",
+                "res_obt": "",
+                "criticidad": ""
+            }
+        }
+    },
+    "CU-Ad": {
+        "HU-D": {
+            "Prueba 1": {
+                "desc": "",
+                "url": "",
+                "estado": "CUMPLE",
+                "datos": "",
+                "res_esp": "",
+                "res_obt": "",
+                "criticidad": ""
+            },
+            "Prueba 2": {
+                "desc": "",
+                "url": "",
+                "estado": "NO CUMPLE",
+                "datos": "",
+                "res_esp": "",
+                "res_obt": "",
+                "criticidad": ""
+            },
+            "Prueba 3": {
+                "desc": "",
+                "url": "",
+                "estado": "NO SE PUEDE PROBAR",
+                "datos": "",
+                "res_esp": "",
+                "res_obt": "",
+                "criticidad": ""
+            },
+            "Prueba 4": {
+                "desc": "",
+                "datos": "",
+                "res_esp": "",
+                "res_obt": "",
+                "estado": "",
+                "criticidad": "",
+                "url": ""
+            },
+            "null": {
+                "desc": "",
+                "url": "",
+                "estado": "CUMPLE",
+                "datos": "",
+                "res_esp": "",
+                "res_obt": "",
+                "criticidad": ""
+            }
+        }
+    },
+    "CU-Adfe": {
+        "HU-D": {
+            "Prueba 1": {
+                "desc": "",
+                "datos": "",
+                "res_esp": "",
+                "res_obt": "",
+                "estado": "",
+                "criticidad": "",
+                "url": ""
+            }
+        }
+    }
+}

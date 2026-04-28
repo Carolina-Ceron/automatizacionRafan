@@ -1,0 +1,10 @@
+# Entorno virtual
+envRafam/
+
+# Archivos temporales y reportes generados
+*.docx
+*.zip
+*.txt
+
+# Carpetas de Python
+__pycache__/

@@ -1,0 +1,226 @@
+:root {
+    /* Paleta Reducida y Profesional */
+    --bg-main: #8292a3;
+    --sidebar-bg: #0f172a;
+    --sidebar-item: #1e293b;
+    --accent: #126885;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --text-main: #1e293b;
+    --text-muted: #94a3b8;
+    --border: #e2e8f0;
+    --white: #ffffff;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    height: 100vh;
+    background: var(--bg-main);
+    color: var(--text-main);
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    width: 100%;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+    width: 280px;
+    background: var(--sidebar-bg);
+    color: var(--white);
+    padding: 20px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-right: 1px solid var(--border);
+}
+.sidebar-buttons {
+display: flex;
+flex-direction: row;
+align-items: center;
+justify-content: space-around;
+}
+.sidebar h2 {
+    font-size: 1.1rem;
+    margin: 10px 0;
+    text-align: center;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sidebar label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.sidebar input {
+    background: var(--sidebar-item);
+    border: 1px solid #334155;
+    color: var(--white);
+    padding: 10px 0px;
+    width: 100%;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.sidebar input:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+/* --- TREE VIEW (Jerarquía) --- */
+.tree-view {
+    flex-grow: 1;
+    overflow-y: auto;
+    margin-top: 10px;
+}
+
+.tree-node {
+    cursor: pointer;
+    padding: 10px 12px;
+    margin: 4px 0;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: 0.2s;
+    color: var(--text-muted);
+}
+
+.tree-node:hover {
+    background: var(--sidebar-item);
+    color: var(--white);
+}
+
+/* Estados específicos por clase para evitar pisado */
+.cu-node { 
+    background: var(--sidebar-item); 
+    font-weight: 600; 
+    color: var(--white);
+}
+
+.hu-container { margin-left: 15px; font-size: 0.8rem; }
+.p-node { margin-left: 30px; font-style: italic; opacity: 0.8; }
+
+/* Clase activa única */
+.tree-node.active {
+    background: var(--accent) !important;
+    color: var(--white) !important;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+/* --- EDITOR AREA --- */
+.editor-area {
+    flex-grow: 1;
+    padding: 40px;
+    overflow-y: auto;
+    background: var(--white);
+}
+
+.editor-area h3 {
+    margin-top: 0;
+    border-bottom: 2px solid var(--bg-main);
+    padding-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--sidebar-bg);
+}
+
+.qa-input, .qa-select {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.qa-input:focus {
+    border-color: var(--accent);
+    outline: none;
+}
+
+textarea.qa-input { min-height: 120px; resize: vertical; }
+
+/* --- ACTIONS & BUTTONS --- */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.btn-save, .btn-word {
+    padding: 12px 10px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+   
+}
+
+.btn-save { background: var(--success); color: white; }
+.btn-word { background: var(--accent); color: white; width: 100%; margin-top: 10px; }
+
+.btn-save:active, .btn-word:active { transform: scale(0.98); }
+.btn-save:hover, .btn-word:hover { opacity: 0.9; }
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: var(--danger);
+    cursor: pointer;
+    padding: 0 4px;
+    border-radius: 4px;
+}
+
+.delete-btn:hover { background: var(--danger); }
+
+/* --- HELPERS --- */
+.hidden { display: none !important; }
+
+.prefix-container { position: relative; display: flex; align-items: center; }
+.prefix {
+    position: absolute;
+    left: 12px;
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 0.8rem;
+    pointer-events: none;
+}
+
+#cuSearch, #huSearch { padding-left: 40px; }
+
+/* Autocompletado Chrome */
+input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 30px var(--sidebar-item) inset !important;
+    -webkit-text-fill-color: var(--white) !important;
+}
